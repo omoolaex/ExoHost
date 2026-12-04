@@ -4,6 +4,8 @@
 :root {
   --color-primary: #004d26;   /* Deep Green */
   --color-secondary: #c28840; /* Gold/Copper */
+  --color-accent: #c28840;    /* alias — for use in highlight text */
+  --color-surface: #f8fafc;   /* alternate section background */
   --color-dark: #171717;      /* Charcoal/Black */
   --color-light: #ffffff;     /* White */
   --color-muted: #64748b;
@@ -37,6 +39,7 @@
 }
 
 html, body {
+  scroll-behavior: smooth;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);

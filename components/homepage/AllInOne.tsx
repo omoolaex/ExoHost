@@ -1,61 +1,56 @@
 "use client";
 
 import React from "react";
-import { Globe, Mail, Zap, Layout } from "lucide-react";
+import { Globe, Mail, Zap, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 
 const AllInOne: React.FC = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-12">
-      <div className="grid md:grid-cols-2 gap-10 items-center">
-        {/* Text Content */}
+    <section className="w-full bg-[var(--color-surface)] py-20">
+      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
         <div className="order-2 md:order-1 flex flex-col justify-center">
-          <h2 className="text-sm font-semibold tracking-wide uppercase text-[var(--color-primary)] mb-2">
-            Everything you need to succeed online
-          </h2>
-          <h3 className="text-2xl md:text-3xl font-bold mb-4">
+          <p className="text-sm font-semibold tracking-widest uppercase text-[var(--color-primary)] mb-2">
+            Everything You Need to Succeed Online
+          </p>
+          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900">
             ExoHost All-in-One Solutions
-          </h3>
-          <ul className="space-y-3 text-gray-700">
+          </h2>
+          <ul className="space-y-4 text-gray-700">
             <li className="flex items-start gap-3">
-              <Globe className="h-5 w-5 text-[var(--color-primary)] mt-1" />
+              <Globe className="h-5 w-5 text-[var(--color-primary)] mt-1 flex-shrink-0" />
               <span>
-                <strong>Register & manage domains</strong> seamlessly, starting with
-                a free <strong>.com.ng</strong> for your first year.
+                <strong>Register & manage domains</strong> seamlessly, starting with a free{" "}
+                <strong>.com.ng</strong> for your first year.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <Mail className="h-5 w-5 text-[var(--color-primary)] mt-1" />
+              <Mail className="h-5 w-5 text-[var(--color-primary)] mt-1 flex-shrink-0" />
               <span>
-                Build trust with <strong>professional business emails</strong> on
-                your own domain.
+                Build trust with <strong>professional business email</strong> on your own domain — IMAP, SMTP, and webmail included.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <Zap className="h-5 w-5 text-[var(--color-primary)] mt-1" />
+              <Zap className="h-5 w-5 text-[var(--color-primary)] mt-1 flex-shrink-0" />
               <span>
-                <strong>Lightning-fast hosting</strong> powered by advanced
-                LiteSpeed servers and SSD storage.
+                <strong>Fast NVMe SSD hosting</strong> powered by OpenLiteSpeed servers — your site loads in milliseconds.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <Layout className="h-5 w-5 text-[var(--color-primary)] mt-1" />
+              <LayoutGrid className="h-5 w-5 text-[var(--color-primary)] mt-1 flex-shrink-0" />
               <span>
-                Launch your brand with our <strong>no-code Website Builder</strong>{" "}
-                — design, drag, and publish in minutes.
+                Launch with our <strong>no-code Website Builder</strong> — design, drag, and publish in minutes, no technical skills needed.
               </span>
             </li>
           </ul>
         </div>
 
-        {/* Image */}
         <div className="order-1 md:order-2">
           <Image
             src="/images/all-in-one-exohost.webp"
-            alt="ExoHost all-in-one solutions"
-            width={400}
-            height={280}
-            className="w-full h-auto"
+            alt="ExoHost all-in-one hosting solutions"
+            width={500}
+            height={350}
+            className="w-full h-auto rounded-xl"
           />
         </div>
       </div>

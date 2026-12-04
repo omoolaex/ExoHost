@@ -55,7 +55,7 @@ export default async function WebsiteBuilderPricing() {
   return (
     <section id="pricing" className="container mx-auto px-6 py-16">
       <div className="text-center mb-12">
-        <h2 className="text-sm uppercase tracking-widest text-teal-600 mb-2">
+        <h2 className="text-sm uppercase tracking-widest text-[var(--color-primary)] mb-2">
           Website Builder Packages &amp; Pricing
         </h2>
         <h3 className="text-3xl md:text-4xl font-bold text-gray-900">
@@ -87,7 +87,7 @@ export default async function WebsiteBuilderPricing() {
 function BuilderPricingFallback() {
   return (
     <section id="pricing" className="container mx-auto px-6 py-16 text-center">
-      <h2 className="text-sm uppercase tracking-widest text-teal-600 mb-2">
+      <h2 className="text-sm uppercase tracking-widest text-[var(--color-primary)] mb-2">
         Website Builder Packages &amp; Pricing
       </h2>
       <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
@@ -95,7 +95,7 @@ function BuilderPricingFallback() {
       </h3>
       <Link
         href="https://clients.exohost.com.ng/index.php?rp=/store"
-        className="inline-block bg-teal-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-teal-700 transition-colors"
+        className="inline-block bg-[var(--color-primary)] text-white px-8 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-colors"
       >
         Browse Website Builder Plans →
       </Link>

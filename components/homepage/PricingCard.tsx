@@ -79,7 +79,7 @@ export default function PricingCard({
               }`}
             >
               {f.available ? (
-                <CheckCircle2 className="h-5 w-5 text-emerald-300 flex-shrink-0" />
+                <CheckCircle2 className="h-5 w-5 text-white/90 flex-shrink-0" />
               ) : (
                 <XCircle className="h-5 w-5 text-white/30 flex-shrink-0" />
               )}
@@ -141,7 +141,7 @@ export default function PricingCard({
             }`}
           >
             {f.available ? (
-              <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0" />
+              <CheckCircle2 className="h-5 w-5 text-[var(--color-primary)] flex-shrink-0" />
             ) : (
               <XCircle className="h-5 w-5 text-gray-300 flex-shrink-0" />
             )}
