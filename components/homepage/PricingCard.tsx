@@ -127,7 +127,7 @@ export default function PricingCard({
       <Link
         href={link}
         onClick={() => trackCheckout(name, price)}
-        className="bg-[var(--color-secondary)] hover:bg-[var(--color-primary)] text-[var(--color-light)] rounded-lg py-3 px-4 text-center font-bold text-sm mb-6 transition-colors shadow-lg shadow-emerald-900/10"
+        className="bg-[var(--color-secondary)] hover:bg-[var(--color-primary)] text-white rounded-lg py-3 px-4 text-center font-bold text-sm mb-6 transition-colors shadow-lg"
       >
         Order Now
       </Link>

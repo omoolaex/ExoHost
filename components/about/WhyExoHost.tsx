@@ -28,7 +28,7 @@ const WhyExoHost: React.FC = () => {
 
           {/* THE FOCUS: What We Focus On */}
           <div className="group relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all hover:shadow-md md:p-12">
-            <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--color-secondary-light)] text-[var(--color-secondary)]">
+            <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--color-secondary)]/10 text-[var(--color-secondary)]">
               <Target size={24} />
             </div>
 
@@ -45,9 +45,9 @@ const WhyExoHost: React.FC = () => {
               <ul className="grid grid-cols-2 gap-4 pt-2">
                 {[
                   { label: "Uptime", color: "bg-[var(--color-primary)]" },
-                  { label: "Performance", color: "bg-blue-500" },
-                  { label: "Security", color: "bg-purple-500" },
-                  { label: "Clarity", color: "bg-orange-500" }
+                  { label: "Performance", color: "bg-[var(--color-secondary)]" },
+                  { label: "Security", color: "bg-[var(--color-primary)]" },
+                  { label: "Clarity", color: "bg-[var(--color-secondary)]" }
                 ].map((item) => (
                   <li key={item.label} className="flex items-center gap-3 font-semibold text-slate-800">
                     <span className={`h-1.5 w-1.5 rounded-full ${item.color}`}></span>

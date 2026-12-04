@@ -50,7 +50,7 @@ const AboutPage: React.FC = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="w-full min-h-screen font-sans bg-white text-slate-900">
+      <div className="w-full font-sans bg-white text-slate-900">
         <AboutHero />
         <WhyExoHost />
         <OurStory />
@@ -60,7 +60,7 @@ const AboutPage: React.FC = () => {
         <MissionVision />
         <CoreValues />
         <AboutCTA />
-      </main>
+      </div>
     </>
   );
 };

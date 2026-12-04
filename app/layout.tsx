@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google';
 import "./globals.css";
-import Header from "@/components/global/header";
-import Footer from "@/components/global/Footer";
+import HeaderWrapper from "@/components/global/HeaderWrapper";
+import Footer from "@/components/global/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -152,7 +152,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[var(--background)] text-gray-900 flex flex-col min-h-screen`}
       >
-        <Header />
+        <HeaderWrapper />
         <main className="flex-grow w-full">{children}</main>
         <Footer />
         

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getProducts, formatWhmcsPrice, type WhmcsProduct } from "@/lib/whmcs";
-import { PRODUCT_CONFIG } from "@/lib/product-config";
-import { GROUP_CONFIG } from "@/lib/group-config";
+import { getProductConfig } from "@/lib/product-config";
+import { getActiveGroups } from "@/lib/group-config";
 import PricingCard from "./PricingCard";
 
 type ResolvedPlan = {
@@ -20,9 +20,29 @@ function resolvePlans(
   apiAvailable: boolean,
   order: readonly string[]
 ): ResolvedPlan[] {
+  // No productOrder configured — show all WHMCS products for this group in WHMCS order
+  if (order.length === 0) {
+    return products.flatMap((product) => {
+      const config = getProductConfig(product.name);
+      if (!config.showOnSite) return [];
+      const price = formatWhmcsPrice(product.pricing?.NGN?.monthly) ?? "—";
+      return [{
+        name: product.name,
+        price,
+        pid: product.pid,
+        iconKey: config.icon,
+        description: config.description,
+        badge: config.badge,
+        recommended: config.recommended ?? false,
+        features: config.features,
+      }];
+    });
+  }
+
+  // Ordered display using configured productOrder
   return order.flatMap((name) => {
-    const config = PRODUCT_CONFIG[name];
-    if (!config || !config.showOnSite) return [];
+    const config = getProductConfig(name);
+    if (!config.showOnSite) return [];
 
     const product = products.find((p) => p.name === name);
     if (apiAvailable && !product) return [];
@@ -70,7 +90,8 @@ function buildProductSchema(plans: ResolvedPlan[], groupLabel: string) {
 }
 
 export default async function Pricing({ gid = 17 }: { gid?: number }) {
-  const group = GROUP_CONFIG[gid];
+  const groups = await getActiveGroups();
+  const group = groups.find((g) => g.gid === gid);
   if (!group) return null;
 
   let products: WhmcsProduct[] = [];
@@ -95,7 +116,7 @@ export default async function Pricing({ gid = 17 }: { gid?: number }) {
   const schema = buildProductSchema(plans, group.label);
 
   return (
-    <section className="bg-slate-50 py-24" id="pricing">
+    <section className="w-full bg-[var(--color-surface)] py-20" id="pricing">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -125,7 +146,7 @@ function PricingFallback({
   sectionSubtitle: string;
 }) {
   return (
-    <section className="bg-slate-50 py-24" id="pricing">
+    <section className="w-full bg-[var(--color-surface)] py-20" id="pricing">
       <div className="max-w-6xl mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">{sectionTitle}</h2>
         <p className="text-gray-600 mt-6 max-w-2xl mx-auto">{sectionSubtitle}</p>

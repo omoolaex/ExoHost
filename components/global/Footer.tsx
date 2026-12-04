@@ -1,12 +1,13 @@
 // components/layout/Footer.tsx
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Twitter, Linkedin } from "lucide-react";
+import { getActiveGroups } from "@/lib/group-config";
 
-const Footer: React.FC = () => {
+const Footer = async () => {
+  const hostingGroups = await getActiveGroups();
+
   return (
     <footer className="bg-gray-900 text-gray-300 text-sm">
       {/* Top links */}
@@ -19,21 +20,21 @@ const Footer: React.FC = () => {
             <li><Link href="/domain-registration#domainTable" className="hover:text-white">Domain Pricing</Link></li>
             <li><Link href="https://clients.exohost.com.ng/cart.php?a=add&domain=transfer" className="hover:text-white">Domain Transfers</Link></li>
             <li><Link href="/whois-lookup" className="hover:text-white">WHOIS Lookup</Link></li>
-          </ul>
-
-          <h5 className="text-white font-semibold mt-6 mb-3">Security</h5>
-          <ul className="space-y-2">
             <li><Link href="https://clients.exohost.com.ng/index.php?rp=/store/ssl-certificates" className="hover:text-white">SSL Certificates</Link></li>
           </ul>
         </div>
 
-        {/* Column 2 */}
+        {/* Column 2 — dynamic from group-config */}
         <div>
           <h5 className="text-white font-semibold mb-3">Hosting</h5>
           <ul className="space-y-2">
-            <li><Link href="/web-hosting" className="hover:text-white">Web Hosting</Link></li>
-            <li><Link href="https://clients.exohost.com.ng/index.php?rp=/store/wordpress-hosting" className="hover:text-white">WordPress Hosting</Link></li>
-            <li><Link href="/web-hosting" className="hover:text-white">Reseller Hosting</Link></li>
+            {hostingGroups.map((group) => (
+              <li key={group.gid}>
+                <Link href={`/hosting/${group.slug}`} className="hover:text-white">
+                  {group.label}
+                </Link>
+              </li>
+            ))}
             <li><Link href="/website-builder" className="hover:text-white">Site Builder</Link></li>
           </ul>
         </div>
@@ -43,22 +44,26 @@ const Footer: React.FC = () => {
           <h5 className="text-white font-semibold mb-3">Get Help</h5>
           <ul className="space-y-2">
             <li><Link href="https://clients.exohost.com.ng/submitticket.php" className="hover:text-white">Submit a Support Ticket</Link></li>
-            <li><Link href="https://clients.exohost.com.ng/submitticket.php?deptid=2" className="hover:text-white">Submit a Sales Enquiry</Link></li>
+            <li><Link href="https://clients.exohost.com.ng/submitticket.php?deptid=2" className="hover:text-white">Sales Enquiry</Link></li>
             <li><Link href="https://clients.exohost.com.ng/submitticket.php?deptid=3" className="hover:text-white">Report Abuse</Link></li>
-            <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-            <li><Link href="https://clients.exohost.com.ng/submitticket.php" className="hover:text-white">Payment Help</Link></li>
+            <li><Link href="https://clients.exohost.com.ng/contact.php" className="hover:text-white">Contact Us</Link></li>
           </ul>
         </div>
 
         {/* Column 4 */}
         <div>
-          <h5 className="text-white font-semibold mb-3">Legals</h5>
+          <h5 className="text-white font-semibold mb-3">Company</h5>
+          <ul className="space-y-2">
+            <li><Link href="/about" className="hover:text-white">About Us</Link></li>
+            <li><Link href="https://clients.exohost.com.ng/affiliates.php" className="hover:text-white">Affiliate Programme</Link></li>
+          </ul>
+
+          <h5 className="text-white font-semibold mt-6 mb-3">Legal</h5>
           <ul className="space-y-2">
             <li><Link href="/tos" className="hover:text-white">Terms & Conditions</Link></li>
             <li><Link href="/refund-policy" className="hover:text-white">Refund Policy</Link></li>
             <li><Link href="/policy" className="hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/hosting-aup" className="hover:text-white">Acceptable Use Policy</Link></li>
-            <li><Link href="/affiliate-terms" className="hover:text-white">Affiliate Terms</Link></li>
           </ul>
         </div>
       </div>
@@ -71,7 +76,7 @@ const Footer: React.FC = () => {
           <Link
             href="https://omoolaex.com.ng"
             target="_blank"
-            className="hover:text-[var(--color-primary)] font-medium"
+            className="hover:text-[var(--color-secondary)] font-medium"
           >
             OmoolaEx Ltd
           </Link>

@@ -20,7 +20,7 @@ const AboutHero: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
         {/* Page Label - Clarity Over Hype */}
         <div className="mb-6 flex justify-center">
-          <span className="rounded-full bg-[var(--color-secondary-light)] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[var(--color-secondary)]">
+          <span className="rounded-full bg-[var(--color-secondary)]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[var(--color-secondary)]">
             About ExoHost
           </span>
         </div>
@@ -49,7 +49,7 @@ const AboutHero: React.FC = () => {
             Human-Led Support
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-blue-500"></span>
+            <span className="h-2 w-2 rounded-full bg-[var(--color-secondary)]"></span>
             Developer-Friendly
           </div>
         </div>

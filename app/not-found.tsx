@@ -28,7 +28,7 @@ export default function NotFound() {
           Back to Home
         </Link>
         <Link
-          href="/web-hosting"
+          href="/hosting/web-hosting"
           className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition"
         >
           View Hosting Plans

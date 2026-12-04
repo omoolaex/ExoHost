@@ -16,7 +16,7 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section className="w-full bg-gradient-to-b from-[var(--color-primary)] to-[var(--background)] text-white py-12 md:py-20 lg:py-28">
+    <section className="w-full bg-[var(--color-primary)] text-white py-12 md:py-20 lg:py-28">
       <div className="max-w-6xl mx-auto text-center px-4 sm:px-6">
         {/* Headline */}
         <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-tight md:leading-snug">

@@ -36,7 +36,7 @@ const DomainRegistration: React.FC = () => {
             type="text"
             value="www."
             disabled
-            className="px-4 py-3 rounded-l-md border-0 bg-gray-800 text-gray-300 w-full md:w-auto"
+            className="px-4 py-3 rounded-l-md border-0 bg-gray-100 text-gray-500 w-full md:w-auto"
           />
           <input
             type="text"

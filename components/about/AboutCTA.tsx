@@ -43,7 +43,7 @@ const AboutCTA: React.FC = () => {
         {/* CTA Buttons - High Visual Weight */}
         <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
-            href="/get-started"
+            href="https://clients.exohost.com.ng/index.php?rp=/store"
             className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[var(--color-secondary)] px-8 py-4 text-lg font-bold text-white transition-all hover:scale-105 active:scale-95 sm:w-auto"
           >
             <span>Get Started</span>

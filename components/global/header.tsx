@@ -4,8 +4,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import type { GroupConfig } from "@/lib/group-config";
 
-const Header: React.FC = () => {
+type Props = { hostingGroups: GroupConfig[] };
+
+const Header: React.FC<Props> = ({ hostingGroups }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null);
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
@@ -117,18 +120,12 @@ const Header: React.FC = () => {
               </button>
               {desktopDropdown === "hosting" && (
                 <div className={dropdownBase}>
-                  <Link href="/web-hosting" className={dropdownLink}>
-                    <p className="font-semibold">Web Hosting</p>
-                    <p className="text-xs text-gray-500">Affordable & reliable shared hosting</p>
-                  </Link>
-                  <Link href="/wordpress-hosting" className={dropdownLink}>
-                    <p className="font-semibold">WordPress Hosting</p>
-                    <p className="text-xs text-gray-500">Optimised WordPress environment</p>
-                  </Link>
-                  <Link href="/email-hosting" className={dropdownLink}>
-                    <p className="font-semibold">Email Hosting</p>
-                    <p className="text-xs text-gray-500">Professional email on your domain</p>
-                  </Link>
+                  {hostingGroups.map((group) => (
+                    <Link key={group.gid} href={`/hosting/${group.slug}`} className={dropdownLink}>
+                      <p className="font-semibold">{group.label}</p>
+                      <p className="text-xs text-gray-500">{group.sectionSubtitle.split(".")[0]}.</p>
+                    </Link>
+                  ))}
                 </div>
               )}
             </li>
@@ -197,8 +194,8 @@ const Header: React.FC = () => {
               Support
             </Link>
             <Link
-              href="https://clients.exohost.com.ng/index.php/login"
-              className="px-4 py-2 border rounded-sm bg-white text-black font-semibold hover:opacity-90"
+              href="https://clients.exohost.com.ng/login"
+              className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition"
             >
               Login
             </Link>
@@ -256,9 +253,11 @@ const Header: React.FC = () => {
                 </button>
                 {mobileDropdown === "hosting" && (
                   <div className="flex flex-col pl-4 space-y-1">
-                    <Link href="/web-hosting" className="block w-full px-2 py-2 rounded hover:bg-gray-100">Web Hosting</Link>
-                    <Link href="/wordpress-hosting" className="block w-full px-2 py-2 rounded hover:bg-gray-100">WordPress Hosting</Link>
-                    <Link href="/email-hosting" className="block w-full px-2 py-2 rounded hover:bg-gray-100">Email Hosting</Link>
+                    {hostingGroups.map((group) => (
+                      <Link key={group.gid} href={`/hosting/${group.slug}`} className="block w-full px-2 py-2 rounded hover:bg-gray-100">
+                        {group.label}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
@@ -299,10 +298,10 @@ const Header: React.FC = () => {
                   Support
                 </Link>
                 <Link
-                  href="https://clients.exohost.com.ng/index.php/login"
-                  className="block py-2 font-semibold"
+                  href="https://clients.exohost.com.ng/login"
+                  className="block py-2"
                 >
-                  <span className="border rounded-3xl bg-white text-black p-2">Login</span>
+                  <span className="border border-gray-300 rounded-lg px-4 py-2 text-sm font-semibold hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition">Login</span>
                 </Link>
               </div>
             </div>

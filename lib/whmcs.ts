@@ -85,6 +85,28 @@ export async function getAnnouncements(): Promise<unknown> {
   return whmcsPost("GetAnnouncements");
 }
 
+export type WhmcsGroup = {
+  id: number;
+  name: string;
+  hidden: string; // "0" = visible, "1" = hidden
+};
+
+export type WhmcsGroupsResponse = {
+  result: "success" | "error";
+  totalresults: number;
+  groups: { group: WhmcsGroup[] };
+  message?: string;
+};
+
+export async function getProductGroups(): Promise<WhmcsGroupsResponse | null> {
+  if (!credentialsSet()) return null;
+  try {
+    return await whmcsPost<WhmcsGroupsResponse>("GetProductGroups");
+  } catch {
+    return null;
+  }
+}
+
 // Formats a WHMCS price string ("2500.00") → "2,500.00". Returns null for unavailable (-1).
 export function formatWhmcsPrice(price: string | undefined): string | null {
   if (!price) return null;

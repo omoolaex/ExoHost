@@ -351,6 +351,17 @@ export const WEBSITE_BUILDER_PLAN_CONFIG: Record<string, BuilderPlanConfigType> 
 // Keep for website-builder/pricing.tsx compat
 export const BUILDER_PLAN_ORDER = ["Starter", "Pro", "Pro Plus"] as const;
 
+export function getProductConfig(name: string): ProductConfig {
+  if (PRODUCT_CONFIG[name]) return PRODUCT_CONFIG[name];
+  return {
+    showOnSite: true,
+    icon: "server" as const,
+    description: "Reliable hosting plan with everything you need to get online.",
+    features: [],
+    recommended: false,
+  };
+}
+
 // Legacy aliases — kept so HostingPricing and other callers that haven't
 // been updated yet don't break. Remove once all usages migrate to PRODUCT_CONFIG.
 export type HostingPlanConfig = ProductConfig;

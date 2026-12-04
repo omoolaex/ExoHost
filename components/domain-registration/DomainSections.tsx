@@ -83,7 +83,7 @@ export default function ExoHostDomainSections() {
                 Receive a free .com.ng domain with any of our hosting packages. Domains renew at normal rates after the first year.
               </p>
               <a
-                href="/web-hosting"
+                href="/hosting/web-hosting"
                 className="inline-block bg-[var(--color-primary)] hover:opacity-90 text-white px-6 py-3 rounded-lg font-semibold transition w-fit"
               >
                 See Hosting Packages
