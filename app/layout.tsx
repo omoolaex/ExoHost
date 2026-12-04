@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google';
-// @ts-expect-error CSS imports are handled by the Next.js bundler.
 import "./globals.css";
 import HeaderWrapper from "@/components/global/HeaderWrapper";
 import Footer from "@/components/global/footer";
