@@ -7,16 +7,16 @@ const DomainRegistration: React.FC = () => {
 
   return (
     <section
-      className="relative bg-gray-900 text-white py-8 mx-12 my-6 rounded-4xl overflow-hidden"
+      className="relative w-full bg-gray-900 text-white py-16 overflow-hidden"
       style={{
         background: "url('/images/banner-image.webp') center/cover no-repeat",
       }}
     >
       <div className="absolute inset-0 bg-black/60"></div> {/* Dark overlay */}
-      <div className="relative container mx-auto px-4 text-center">
+      <div className="relative max-w-6xl mx-auto px-6 text-center">
 
         {/* Heading */}
-        <span className="text-sm uppercase tracking-wider text-green-400 font-semibold">
+        <span className="text-sm uppercase tracking-wider text-[var(--color-secondary)] font-semibold">
           Domain Registration in Nigeria
         </span>
         <h1 className="mt-4 text-4xl md:text-5xl font-bold leading-tight">
@@ -49,7 +49,7 @@ const DomainRegistration: React.FC = () => {
           />
           <button
             type="submit"
-            className="mt-2 md:mt-0 md:ml-2 px-6 py-3 bg-green-500 hover:bg-green-600 font-semibold rounded-md transition"
+            className="mt-2 md:mt-0 md:ml-2 px-6 py-3 bg-[var(--color-primary)] hover:opacity-90 text-white font-semibold rounded-md transition"
           >
             Check Availability
           </button>
@@ -69,7 +69,7 @@ const DomainRegistration: React.FC = () => {
               key={item.tld}
               className="px-5 py-3 bg-gray-800 rounded-lg shadow hover:shadow-lg transition text-center min-w-[100px]"
             >
-              <span className="font-semibold text-green-400">{item.tld}</span>
+              <span className="font-semibold text-[var(--color-secondary)]">{item.tld}</span>
               <span className="block mt-1 text-white">{item.price}</span>
             </div>
           ))}
@@ -79,7 +79,7 @@ const DomainRegistration: React.FC = () => {
         <p className="mt-8 text-gray-300">
           Already own a domain?{" "}
           <a href="https://clients.exohost.com.ng/cart.php?a=add&domain=transfer" 
-            className="text-green-400 underline font-semibold">
+            className="text-[var(--color-secondary)] underline font-semibold">
             Transfer It!
           </a>
         </p>

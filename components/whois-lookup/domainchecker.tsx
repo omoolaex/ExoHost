@@ -13,7 +13,6 @@ const WhoisLookupHero: React.FC = () => {
     if (!domain) return;
     setLoading(true);
     trackDomainSearch(domain);
-    // Open WHMCS WHOIS in new tab — keeps user on marketing site
     window.open(
       `https://clients.exohost.com.ng/whois.php?domain=${encodeURIComponent(domain)}`,
       "_blank",
@@ -23,17 +22,17 @@ const WhoisLookupHero: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-900 text-white py-16 mx-12 my-8 rounded-3xl">
-      <section className="container mx-auto px-6 text-center">
-        <h1 className="text-sm uppercase tracking-widest text-teal-400 mb-2">
+    <section className="w-full bg-gray-900 text-white py-16">
+      <div className="max-w-6xl mx-auto px-6 text-center">
+        <p className="text-sm uppercase tracking-widest text-[var(--color-secondary)] font-semibold mb-2">
           WHOIS Domain Lookup
-        </h1>
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">
+        </p>
+        <h1 className="text-4xl md:text-5xl font-bold mb-4">
           Find out who owns a domain
-        </h2>
-        <h3 className="text-lg md:text-xl text-gray-300 mb-10">
+        </h1>
+        <p className="text-lg md:text-xl text-gray-300 mb-10">
           Search the WHOIS database to find registrant information for domain names
-        </h3>
+        </p>
 
         <form
           onSubmit={handleSubmit}
@@ -49,7 +48,7 @@ const WhoisLookupHero: React.FC = () => {
           <button
             type="submit"
             disabled={!domain || loading}
-            className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 font-medium flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition rounded-r-2xl"
+            className="bg-[var(--color-primary)] hover:opacity-90 text-white px-6 py-3 font-medium flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition rounded-r-2xl"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             Search
@@ -59,8 +58,8 @@ const WhoisLookupHero: React.FC = () => {
         <p className="mt-4 text-sm text-gray-400">
           Results open in the WHOIS registry — no account required
         </p>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };
 

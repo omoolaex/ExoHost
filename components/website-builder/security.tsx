@@ -1,40 +1,48 @@
 "use client";
 
 import Image from "next/image";
+import { ShieldCheck, Bug, Lock, Database, Mail } from "lucide-react";
+
+const features = [
+  { icon: ShieldCheck, text: <><strong>Robust DDoS protection</strong> to enhance site stability and keep you online.</> },
+  { icon: Bug, text: <>Stay ahead of threats with <strong>proactive malware scanning</strong>.</> },
+  { icon: Lock, text: <>Build visitor trust with <strong>free SSL encryption</strong> on every plan.</> },
+  { icon: Database, text: <>Never lose your work with <strong>automated daily backups</strong> kept off-site.</> },
+  { icon: Mail, text: <>Get a business email with <strong>outgoing spam protection</strong> included.</> },
+];
 
 export default function SiteSecuritySection() {
   return (
-    <section className="container mx-auto px-6 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-        {/* Left Image */}
+    <section className="w-full bg-[var(--color-surface)] py-20">
+      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
         <div>
           <Image
             src="/images/exohost-security.webp"
-            alt="Security dashboard"
+            alt="ExoHost security features"
             width={600}
             height={400}
-            className="w-full h-auto rounded-lg shadow-lg"
-            priority={false}
+            className="w-full h-auto rounded-xl"
           />
         </div>
 
-        {/* Right Content */}
-        <div className="flex flex-col justify-center md:pl-10">
-          <h2 className="text-sm uppercase tracking-widest text-teal-600 mb-2">
+        <div className="flex flex-col justify-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)] mb-2">
             Robust Security Measures
-          </h2>
-          <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          </p>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
             For Your Peace of Mind
-          </h3>
-
-          <ul className="list-disc list-inside text-gray-700 space-y-2">
-            <li>Enhance site stability with our robust DDoS protection.</li>
-            <li>Secure your site with proactive malware scanning.</li>
-            <li>Build visitor trust with secure SSL encryption.</li>
-            <li>Protect your content with daily automatic backups.</li>
-            <li>Create a business email with outgoing spam protection.</li>
+          </h2>
+          <ul className="space-y-4 text-gray-700">
+            {features.map(({ icon: Icon, text }, idx) => (
+              <li key={idx} className="flex items-start gap-3">
+                <Icon className="h-5 w-5 text-[var(--color-primary)] mt-1 flex-shrink-0" />
+                <span>{text}</span>
+              </li>
+            ))}
           </ul>
         </div>
+
       </div>
     </section>
   );

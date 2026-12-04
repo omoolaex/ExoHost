@@ -44,7 +44,7 @@ const WhyExoHost: React.FC = () => {
               
               <ul className="grid grid-cols-2 gap-4 pt-2">
                 {[
-                  { label: "Uptime", color: "bg-green-500" },
+                  { label: "Uptime", color: "bg-[var(--color-primary)]" },
                   { label: "Performance", color: "bg-blue-500" },
                   { label: "Security", color: "bg-purple-500" },
                   { label: "Clarity", color: "bg-orange-500" }

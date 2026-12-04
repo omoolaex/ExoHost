@@ -15,47 +15,46 @@ const domains = [
 
 const DomainVariety: React.FC = () => {
   return (
-    <section className="container mx-auto px-4 py-16">
-      {/* Section Heading */}
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          Discover a Wide Variety of Domains
-        </h2>
-      </div>
+    <section className="w-full bg-white py-16">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+            Discover a Wide Variety of Domains
+          </h2>
+        </div>
 
-      {/* Domain Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {domains.map((domain) => (
-          <div key={domain.tld} className="bg-gray-900 text-white rounded-xl shadow hover:shadow-lg transition p-6 flex flex-col justify-between">
-            <div>
-              <h3 className="text-2xl font-bold text-green-400 mb-2">
-                {domain.tld}
-              </h3>
-              <p className="text-gray-300">{domain.desc}</p>
-            </div>
-            <div className="mt-6">
-              <div className="text-3xl font-semibold mb-4">
-                <sup>₦</sup> {domain.price.toLocaleString()}<sub className="text-sm">/year</sub>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {domains.map((domain) => (
+            <div key={domain.tld} className="bg-gray-900 text-white rounded-xl shadow hover:shadow-lg transition p-6 flex flex-col justify-between">
+              <div>
+                <h3 className="text-2xl font-bold text-[var(--color-secondary)] mb-2">
+                  {domain.tld}
+                </h3>
+                <p className="text-gray-300">{domain.desc}</p>
               </div>
-              <a 
-                href={domain.link} 
-                className="inline-block w-full text-center px-4 py-2 bg-green-500 hover:bg-green-600 rounded-md font-semibold transition"
-              >
-                Register
-              </a>
+              <div className="mt-6">
+                <div className="text-3xl font-semibold mb-4">
+                  <sup>₦</sup> {domain.price.toLocaleString()}<sub className="text-sm">/year</sub>
+                </div>
+                <a
+                  href={domain.link}
+                  className="inline-block w-full text-center px-4 py-2 bg-[var(--color-primary)] hover:opacity-90 text-white rounded-md font-semibold transition"
+                >
+                  Register
+                </a>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      {/* View All Domains Button */}
-      <div className="mt-12 text-center">
-        <a 
-          href="#domainTable" 
-          className="inline-block px-6 py-3 bg-gray-700 hover:bg-gray-800 text-white rounded-md font-semibold transition"
-        >
-          View All Domains
-        </a>
+        <div className="mt-12 text-center">
+          <a
+            href="#domainTable"
+            className="inline-block px-6 py-3 bg-gray-700 hover:bg-gray-800 text-white rounded-md font-semibold transition"
+          >
+            View All Domains
+          </a>
+        </div>
       </div>
     </section>
   );

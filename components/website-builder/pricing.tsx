@@ -53,7 +53,8 @@ export default async function WebsiteBuilderPricing() {
   }
 
   return (
-    <section id="pricing" className="container mx-auto px-6 py-16">
+    <section id="pricing" className="w-full bg-[var(--color-surface)] py-16">
+      <div className="max-w-6xl mx-auto px-6">
       <div className="text-center mb-12">
         <h2 className="text-sm uppercase tracking-widest text-[var(--color-primary)] mb-2">
           Website Builder Packages &amp; Pricing
@@ -80,13 +81,14 @@ export default async function WebsiteBuilderPricing() {
           Compare All Plans
         </Link>
       </div>
+      </div>
     </section>
   );
 }
 
 function BuilderPricingFallback() {
   return (
-    <section id="pricing" className="container mx-auto px-6 py-16 text-center">
+    <section id="pricing" className="w-full bg-[var(--color-surface)] py-16 text-center">
       <h2 className="text-sm uppercase tracking-widest text-[var(--color-primary)] mb-2">
         Website Builder Packages &amp; Pricing
       </h2>

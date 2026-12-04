@@ -41,7 +41,7 @@ const AboutHero: React.FC = () => {
         {/* Trust Indicators - Human/Partner focus */}
         <div className="mt-12 flex flex-wrap justify-center gap-8 border-t border-slate-100 pt-10 text-sm font-medium text-slate-400">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-green-500"></span>
+            <span className="h-2 w-2 rounded-full bg-[var(--color-primary)]"></span>
             99.9% Uptime Priority
           </div>
           <div className="flex items-center gap-2">
