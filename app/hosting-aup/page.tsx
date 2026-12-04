@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Acceptable Use Policy (AUP)",
   description: "Rules and guidelines for maintaining the integrity and security of the ExoHost cloud network.",
+  robots: { index: false, follow: false },
 };
 
 export default function AUPPage() {

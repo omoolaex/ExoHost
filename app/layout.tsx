@@ -81,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer support",
+          "telephone": "+2349153544043",
           "url": "https://clients.exohost.com.ng/submitticket.php",
           "availableLanguage": "English"
         },
@@ -113,11 +114,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "logo": "https://exohost.com.ng/logo-exohost.png",
         "image": "https://exohost.com.ng/logo-exohost.png",
         "description": "Nigerian web hosting provider offering affordable SSD hosting, domain registration, and cloud infrastructure.",
+        "telephone": "+2349153544043",
         "priceRange": "₦₦",
         "address": {
           "@type": "PostalAddress",
-          "addressCountry": "NG",
-          "addressRegion": "Lagos"
+          "streetAddress": "8, R.T.S. Apena Close, Oriyomi Street, Off Olowu Street",
+          "addressLocality": "Ikeja",
+          "addressRegion": "Lagos",
+          "postalCode": "100271",
+          "addressCountry": "NG"
         },
         "areaServed": {
           "@type": "Country",

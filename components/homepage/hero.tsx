@@ -20,19 +20,21 @@ const Hero: React.FC = () => {
       <div className="max-w-6xl mx-auto text-center px-4 sm:px-6">
         {/* Headline */}
         <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-tight md:leading-snug">
-          Your Perfect{" "}
-          <span className="text-[var(--color-accent)]">.com.ng</span> Domain
-          <br className="hidden sm:block" />
-          is Now Just{" "}
-          <span className="text-[var(--color-accent)]">₦5,999</span>
+          Reliable Web Hosting for{" "}
+          <span className="text-[var(--color-accent)]">Nigerian Businesses</span>
         </h1>
 
         {/* Subtext */}
         <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-gray-200">
-          <strong>.com</strong> domains now only{" "}
-          <span className="font-semibold">₦17,000</span> for registration!
+          Fast NVMe SSD hosting from{" "}
+          <span className="font-semibold">₦3,500/mo</span> — free domain, free SSL, 24/7 local support.
           <br className="hidden sm:block" />
-          Let your business be found, trusted, and clicked.
+          Paid in Naira.
+        </p>
+
+        {/* Domain price badge */}
+        <p className="mt-3 text-xs sm:text-sm text-white/60">
+          .com.ng domains from <span className="font-semibold text-[var(--color-accent)]">₦5,999</span> · .com from <span className="font-semibold">₦17,000</span>
         </p>
 
         {/* Domain Search Wired Up */}

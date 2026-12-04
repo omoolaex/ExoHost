@@ -16,6 +16,9 @@ import AboutCTA from "@/components/about/AboutCTA";
 export const metadata: Metadata = {
   title: "Our Mission & Infrastructure Philosophy",
   description: "Discover the story behind ExoHost. From our mission to provide reliable cloud infrastructure to the core values that drive our support for startups and developers.",
+  alternates: {
+    canonical: "https://exohost.com.ng/about",
+  },
   openGraph: {
     title: "About ExoHost | Built for Builders",
     description: "We handle the infrastructure so you can focus on the product. Learn about our mission and vision.",

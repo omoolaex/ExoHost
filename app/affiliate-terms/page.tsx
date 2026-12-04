@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Affiliate Program Terms & Conditions",
   description: "Official terms and conditions for the ExoHost Affiliate Program. Earn commissions for referring customers to our cloud platform.",
+  robots: { index: false, follow: false },
 };
 
 export default function AffiliateTerms() {

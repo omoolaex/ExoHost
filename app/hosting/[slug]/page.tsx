@@ -20,8 +20,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const group = groups.find((g) => g.slug === slug);
   if (!group) return {};
   return {
-    title: `${group.label} Plans`,
-    description: group.sectionSubtitle,
+    title: `${group.label} Plans Nigeria | ExoHost`,
+    description: `Get reliable ${group.label.toLowerCase()} from ExoHost Nigeria. ${group.sectionSubtitle} Paid in Naira with 24/7 local support.`,
+    keywords: [
+      `${group.label} Nigeria`,
+      `${group.label.toLowerCase()} plans Nigeria`,
+      `affordable ${group.label.toLowerCase()} Nigeria`,
+      `${group.label.toLowerCase()} in Naira`,
+      `Nigerian ${group.label.toLowerCase()}`,
+      "ExoHost",
+    ],
+    alternates: {
+      canonical: `https://exohost.com.ng/hosting/${slug}`,
+    },
+    openGraph: {
+      title: `${group.label} Plans | ExoHost Nigeria`,
+      description: group.sectionSubtitle,
+      url: `https://exohost.com.ng/hosting/${slug}`,
+      type: "website",
+      siteName: "ExoHost",
+    },
   };
 }
 

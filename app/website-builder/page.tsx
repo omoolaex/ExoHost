@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Website Builder",
   description: "Build a professional website in minutes with ExoHost's drag-and-drop site builder. Includes hosting, free .com.ng domain, SSL, and SEO tools. No coding required.",
   keywords: ["Website Builder Nigeria", "Drag and Drop Website Builder", "Create Website Nigeria", "Free Domain Website Builder"],
+  alternates: {
+    canonical: "https://exohost.com.ng/website-builder",
+  },
   openGraph: {
     title: "Website Builder | ExoHost",
     description: "Build a professional website in minutes. Includes hosting, free domain, SSL, and SEO tools.",

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Refund Policy",
   description: "ExoHost's customer satisfaction guarantee and refund eligibility criteria.",
+  robots: { index: false, follow: false },
 };
 
 export default function RefundPolicyPage() {

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Official Terms and Conditions for ExoHost cloud infrastructure and hosting services.",
+  robots: { index: false, follow: false },
 };
 
 export default function TermsPage() {

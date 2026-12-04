@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Domain Registration",
   description: "Register .com.ng, .ng, .com, and other domain extensions at competitive prices. Free domain with hosting plans. Fast DNS, WHOIS privacy included.",
   keywords: ["Domain Registration Nigeria", "Register .com.ng", "Buy Domain Nigeria", "Cheap Domain Names", ".ng Domain"],
+  alternates: {
+    canonical: "https://exohost.com.ng/domain-registration",
+  },
   openGraph: {
     title: "Domain Registration | ExoHost",
     description: "Register .com.ng, .ng, .com and other domain extensions at competitive prices. Free domain with hosting plans.",

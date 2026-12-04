@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "ExoHost's commitment to data protection, privacy, and secure handling of your personal information.",
+  robots: { index: false, follow: false },
 };
 
 export default function PrivacyPolicy() {
