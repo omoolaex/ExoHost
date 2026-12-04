@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Brand tokens */
+:root {
+  --color-primary: #004d26;   /* Deep Green */
+  --color-secondary: #c28840; /* Gold/Copper */
+  --color-dark: #171717;      /* Charcoal/Black */
+  --color-light: #ffffff;     /* White */
+  --color-muted: #64748b;
+
+  --background: var(--color-light);
+  --foreground: var(--color-dark);
+
+  --radius: 12px;
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+}
+
+/* Tailwind theme inline mapping */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-light: var(--color-light);
+  --color-dark: var(--color-dark);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-lg: var(--radius);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+/* Utility: Primary button */
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-light);
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
