@@ -119,7 +119,15 @@ const Header: React.FC = () => {
                 <div className={dropdownBase}>
                   <Link href="/web-hosting" className={dropdownLink}>
                     <p className="font-semibold">Web Hosting</p>
-                    <p className="text-xs text-gray-500">Affordable & reliable</p>
+                    <p className="text-xs text-gray-500">Affordable & reliable shared hosting</p>
+                  </Link>
+                  <Link href="/wordpress-hosting" className={dropdownLink}>
+                    <p className="font-semibold">WordPress Hosting</p>
+                    <p className="text-xs text-gray-500">Optimised WordPress environment</p>
+                  </Link>
+                  <Link href="/email-hosting" className={dropdownLink}>
+                    <p className="font-semibold">Email Hosting</p>
+                    <p className="text-xs text-gray-500">Professional email on your domain</p>
                   </Link>
                 </div>
               )}
@@ -249,6 +257,8 @@ const Header: React.FC = () => {
                 {mobileDropdown === "hosting" && (
                   <div className="flex flex-col pl-4 space-y-1">
                     <Link href="/web-hosting" className="block w-full px-2 py-2 rounded hover:bg-gray-100">Web Hosting</Link>
+                    <Link href="/wordpress-hosting" className="block w-full px-2 py-2 rounded hover:bg-gray-100">WordPress Hosting</Link>
+                    <Link href="/email-hosting" className="block w-full px-2 py-2 rounded hover:bg-gray-100">Email Hosting</Link>
                   </div>
                 )}
               </div>

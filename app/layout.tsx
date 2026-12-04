@@ -58,40 +58,98 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
+  const organizationSchema = {
     "@context": "https://schema.org",
-    "@id": "https://exohost.com.ng/#organization",
-    "@type": "Organization",
-    "name": "ExoHost",
-    "url": "https://exohost.com.ng",
-    "logo": "https://exohost.com.ng/logo-exohost.png",
-    "description": "Reliable cloud infrastructure and hosting services.",
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": "OmoolaEx",
-      "url": "https://omoolaex.com.ng"
-    },
-    "sameAs": [
-      "https://twitter.com/exohost",
-      "https://linkedin.com/company/exohost"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://exohost.com.ng/#organization",
+        "name": "ExoHost",
+        "url": "https://exohost.com.ng",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://exohost.com.ng/logo-exohost.png",
+          "width": 160,
+          "height": 40
+        },
+        "description": "Reliable cloud infrastructure and web hosting services for African businesses.",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "OmoolaEx Ltd",
+          "url": "https://omoolaex.com.ng"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://clients.exohost.com.ng/submitticket.php",
+          "availableLanguage": "English"
+        },
+        "sameAs": [
+          "https://twitter.com/exohost",
+          "https://linkedin.com/company/exohost",
+          "https://facebook.com/exohost"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://exohost.com.ng/#website",
+        "url": "https://exohost.com.ng",
+        "name": "ExoHost",
+        "publisher": { "@id": "https://exohost.com.ng/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://clients.exohost.com.ng/cart.php?a=add&domain=register&query={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://exohost.com.ng/#localbusiness",
+        "name": "ExoHost",
+        "url": "https://exohost.com.ng",
+        "logo": "https://exohost.com.ng/logo-exohost.png",
+        "image": "https://exohost.com.ng/logo-exohost.png",
+        "description": "Nigerian web hosting provider offering affordable SSD hosting, domain registration, and cloud infrastructure.",
+        "priceRange": "₦₦",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "NG",
+          "addressRegion": "Lagos"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Nigeria"
+        },
+        "openingHours": "Mo-Su 00:00-24:00",
+        "sameAs": [
+          "https://twitter.com/exohost",
+          "https://linkedin.com/company/exohost"
+        ]
+      }
     ]
   };
 
   return (
     <html lang="en" className="scroll-smooth">
-      {/* 1. Google Tag Manager (Load in Head for early event tracking)
-          Replace 'GTM-XXXXXXX' with your actual container ID 
-      */}
       <GoogleTagManager gtmId="GTM-NBKTB5PW" />
-      
+
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Preconnect to external origins for performance */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[var(--background)] text-gray-900 flex flex-col min-h-screen`}
       >
         <Header />

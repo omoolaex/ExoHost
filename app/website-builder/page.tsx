@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import CallToAction from "@/components/homepage/CallToAction";
 import SiteBuilderFeatures from "@/components/website-builder/features";
 import WebsiteBuilderHero from "@/components/website-builder/hero";
@@ -18,11 +19,23 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://exohost.com.ng" },
+    { "@type": "ListItem", "position": 2, "name": "Website Builder", "item": "https://exohost.com.ng/website-builder" }
+  ]
+};
+
 export default function WebsiteBuilderPage () {
     return (
         <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
             <WebsiteBuilderHero />
-            <WebsiteBuilderPricing />
+            <Suspense fallback={<div className="py-16" />}>
+              <WebsiteBuilderPricing />
+            </Suspense>
             <WhyChooseExoHost />
             <StepsToGetStarted />
             <SiteBuilderFeatures />

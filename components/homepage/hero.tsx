@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import { trackDomainSearch } from "@/lib/analytics";
 
 const Hero: React.FC = () => {
   const [domain, setDomain] = useState("");
 
-  // Update this to your actual WHMCS installation URL
   const WHMCS_URL = "https://clients.exohost.com.ng/cart.php?a=add&domain=register";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!domain) return;
-    
-    // Redirects user to WHMCS cart with the query pre-filled
+    trackDomainSearch(domain);
     window.location.href = `${WHMCS_URL}&query=${encodeURIComponent(domain)}`;
   };
 
@@ -62,8 +61,8 @@ const Hero: React.FC = () => {
         {/* Pricing list */}
         <div className="mt-8 sm:mt-10 flex flex-wrap justify-center gap-4 sm:gap-6">
           {[
-            { ext: ".com", price: "₦17,738" },
-            { ext: ".com.ng", price: "₦6,449" },
+            { ext: ".com", price: "₦17,000" },
+            { ext: ".com.ng", price: "₦5,999" },
             { ext: ".ng", price: "₦17,500" },
             { ext: ".org", price: "₦20,000" },
           ].map((item) => (

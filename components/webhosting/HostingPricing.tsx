@@ -1,10 +1,9 @@
-"use client";
-
+import { Suspense } from "react";
 import Pricing from "../homepage/Pricing";
 
 export default function HostingPricing() {
   return (
-    <section id="pricing" className="container mx-auto px-6 py-16">
+    <section id="pricing" className="container mx-auto px-6 py-4">
       <div className="text-center max-w-3xl mx-auto">
         <h2 className="text-sm uppercase tracking-widest text-teal-500 mb-2">
           Hosting Packages &amp; Pricing
@@ -13,9 +12,9 @@ export default function HostingPricing() {
           Web Hosting Packages Tailored to Your Needs
         </h3>
       </div>
-      <div>
+      <Suspense fallback={<div className="py-24" />}>
         <Pricing />
-      </div>
+      </Suspense>
     </section>
   );
 }

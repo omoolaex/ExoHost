@@ -26,7 +26,7 @@ export default function WebHostingHero() {
           </ul>
 
           <div className="text-3xl font-bold mb-6 text-gray-900">
-            <sup className="text-sm font-normal">from ₦</sup>805.00
+            <sup className="text-sm font-normal">from ₦</sup>3,500
             <sub className="text-base font-normal">/mo</sub>
           </div>
 
