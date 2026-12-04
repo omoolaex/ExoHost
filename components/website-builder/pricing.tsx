@@ -26,7 +26,7 @@ export default function WebsiteBuilderPricing() {
             from ₦2,520.00<span className="text-base font-normal">/mo</span>
           </div>
           <a
-            href="/cart/add/starter"
+            href="https://clients.exohost.com.ng/cart.php?a=add&pid=4"
             className="bg-teal-600 hover:bg-yellow-400 hover:text-black text-white px-6 py-3 rounded shadow font-medium transition text-center mb-4"
           >
             BUY NOW
@@ -64,7 +64,7 @@ export default function WebsiteBuilderPricing() {
             from ₦4,410.00<span className="text-base font-normal">/mo</span>
           </div>
           <a
-            href="/cart/add/pro"
+            href="https://clients.exohost.com.ng/cart.php?a=add&pid=5"
             className="bg-teal-600 hover:bg-yellow-400 hover:text-black text-white px-6 py-3 rounded shadow font-medium transition text-center mb-4"
           >
             BUY NOW
@@ -99,7 +99,7 @@ export default function WebsiteBuilderPricing() {
             from ₦6,750.00<span className="text-base font-normal">/mo</span>
           </div>
           <a
-            href="/cart/add/pro-plus"
+            href="https://clients.exohost.com.ng/cart.php?a=add&pid=6"
             className="bg-teal-600 hover:bg-yellow-400 hover:text-black text-white px-6 py-3 rounded shadow font-medium transition text-center mb-4"
           >
             BUY NOW

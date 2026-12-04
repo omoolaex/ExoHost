@@ -9,12 +9,10 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         disallow: [
-          '/api/',        // Protect backend routes
-          '/_next/',       // Next.js internal files
-          '/admin/',       // Future admin panel
-          '/dashboard/',   // Future user dashboard
-          '/privacy-policy-draft', // Example of unlisted pages
-          'https://clients.exohost.com.ng/admin', // Block admin portal
+          '/api/',
+          '/_next/',
+          '/admin/',
+          '/dashboard/',
         ],
       },
       {

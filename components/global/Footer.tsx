@@ -33,7 +33,7 @@ const Footer: React.FC = () => {
           <ul className="space-y-2">
             <li><Link href="/web-hosting" className="hover:text-white">Web Hosting</Link></li>
             <li><Link href="https://clients.exohost.com.ng/index.php?rp=/store/wordpress-hosting" className="hover:text-white">WordPress Hosting</Link></li>
-            <li><Link href="#" className="hover:text-white">Reseller Hosting</Link></li>
+            <li><Link href="/web-hosting" className="hover:text-white">Reseller Hosting</Link></li>
             <li><Link href="/website-builder" className="hover:text-white">Site Builder</Link></li>
           </ul>
         </div>
@@ -43,11 +43,10 @@ const Footer: React.FC = () => {
           <h5 className="text-white font-semibold mb-3">Get Help</h5>
           <ul className="space-y-2">
             <li><Link href="https://clients.exohost.com.ng/submitticket.php" className="hover:text-white">Submit a Support Ticket</Link></li>
-            <li><Link href="https://clients.exohost.com.ng/submitticket.php" className="hover:text-white">Submit a Sales Enquiry</Link></li>
-            <li><Link href="https://clients.exohost.com.ng/submitticket.php" className="hover:text-white">Report Abuse</Link></li>
-            <li><Link href="#" className="hover:text-white">Blog</Link></li>
+            <li><Link href="https://clients.exohost.com.ng/submitticket.php?deptid=2" className="hover:text-white">Submit a Sales Enquiry</Link></li>
+            <li><Link href="https://clients.exohost.com.ng/submitticket.php?deptid=3" className="hover:text-white">Report Abuse</Link></li>
             <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-            <li><Link href="#" className="hover:text-white">Payment Help</Link></li>
+            <li><Link href="https://clients.exohost.com.ng/submitticket.php" className="hover:text-white">Payment Help</Link></li>
           </ul>
         </div>
 
@@ -108,7 +107,7 @@ const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-2">
           <p className="text-center md:text-left">
             By visiting this website, you agree to its{" "}
-            <Link href="#" className="text-white hover:text-gray-500">
+            <Link href="/tos" className="text-white hover:text-gray-500">
               terms of use
             </Link>.
           </p>

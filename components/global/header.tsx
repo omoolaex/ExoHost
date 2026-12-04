@@ -6,7 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 
 const Header: React.FC = () => {
-  const [alertVisible, setAlertVisible] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null);
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
@@ -45,24 +44,6 @@ const Header: React.FC = () => {
 
   return (
     <header className="w-full sticky top-0 z-50">
-      {/* Alert bar */}
-      {alertVisible && (
-        <div className="w-full bg-green-600 text-white text-center py-2 px-4 text-sm relative">
-          <p>
-            Beware potential phishing attack.{" "}
-            <a href="#" className="underline font-medium hover:text-gray-100">
-              See details
-            </a>
-          </p>
-          <button
-            onClick={() => setAlertVisible(false)}
-            className="absolute right-4 top-2 text-white hover:text-gray-200"
-          >
-            ✕
-          </button>
-        </div>
-      )}
-
       {/* Navbar */}
       <nav className="bg-[var(--background)] shadow-sm backdrop-blur-md">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3 md:py-4">
@@ -197,11 +178,6 @@ const Header: React.FC = () => {
               )}
             </li>
 
-            <li>
-              <Link href="#" className="hover:text-[var(--color-primary)]">
-                Blog
-              </Link>
-            </li>
           </ul>
 
           {/* Right side actions */}
@@ -304,8 +280,6 @@ const Header: React.FC = () => {
                   </div>
                 )}
               </div>
-
-              <Link href="#" className="block py-2 font-medium">Blog</Link>
 
               <div className="border-t pt-4">
                 <Link

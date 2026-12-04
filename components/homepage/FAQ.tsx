@@ -77,17 +77,17 @@ const faqs: FAQItem[] = [
     answer: (
       <ul className="list-disc pl-5 space-y-1">
         <li>
-          <a href="/terms" className="text-[var(--color-primary)] underline">
+          <a href="/tos" className="text-[var(--color-primary)] underline">
             Terms and Conditions
           </a>
         </li>
         <li>
-          <a href="/privacy" className="text-[var(--color-primary)] underline">
+          <a href="/policy" className="text-[var(--color-primary)] underline">
             Privacy Policy
           </a>
         </li>
         <li>
-          <a href="/aup" className="text-[var(--color-primary)] underline">
+          <a href="/hosting-aup" className="text-[var(--color-primary)] underline">
             Acceptable Use Policy
           </a>
         </li>
@@ -136,7 +136,7 @@ const FAQ: React.FC = () => {
         <p className="text-sm italic">
           Still have questions?{" "}
           <a
-            href="javascript:void(Tawk_API?.maximize?.())"
+            href="https://clients.exohost.com.ng/submitticket.php"
             className="text-[var(--color-secondary)] font-medium underline"
           >
             Speak to a consultant
