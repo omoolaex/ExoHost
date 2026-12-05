@@ -24,6 +24,7 @@ export type ProductConfig = {
   recommended?: boolean;
   badge?: string;
   features: PlanFeature[];
+  fallbackMonthlyNGN?: string; // shown when WHMCS API is unreachable
 };
 
 export type BuilderPlanConfig = {
@@ -42,6 +43,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "monitor",
     description: "Everything you need to get your first website online — fast, reliable, and hassle-free.",
     showOnSite: true,
+    fallbackMonthlyNGN: "3500.00",
     features: [
       { text: "1 Website", available: true },
       { text: "Free SSL Certificate", available: true, highlight: true },
@@ -61,6 +63,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     showOnSite: true,
     recommended: true,
     badge: "Most Popular",
+    fallbackMonthlyNGN: "7000.00",
     features: [
       { text: "5 Websites", available: true, highlight: true },
       { text: "5 GB NVMe SSD Storage", available: true, highlight: true },
@@ -78,6 +81,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "zap",
     description: "Business-grade hosting with the resources and reliability your operations demand.",
     showOnSite: true,
+    fallbackMonthlyNGN: "12000.00",
     features: [
       { text: "Multiple Websites", available: true, highlight: true },
       { text: "Generous Storage & Bandwidth", available: true, highlight: true },
@@ -94,6 +98,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "server",
     description: "High-capacity hosting for agencies and professional websites that need enterprise-level resources.",
     showOnSite: false,
+    fallbackMonthlyNGN: "18000.00",
     features: [
       { text: "Up to 20+ Websites", available: true, highlight: true },
       { text: "High Storage & Bandwidth Allocation", available: true, highlight: true },
@@ -111,6 +116,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "layout",
     description: "A reliable, secure WordPress-ready environment for launching your first professional website.",
     showOnSite: true,
+    fallbackMonthlyNGN: "3500.00",
     features: [
       { text: "1 Website", available: true },
       { text: "WordPress-Ready Environment", available: true, highlight: true },
@@ -130,6 +136,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     showOnSite: true,
     recommended: true,
     badge: "Most Popular",
+    fallbackMonthlyNGN: "6800.00",
     features: [
       { text: "3 Websites", available: true, highlight: true },
       { text: "15 GB Storage", available: true, highlight: true },
@@ -147,6 +154,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "globe",
     description: "Built for growing WordPress websites and businesses that need more room to scale.",
     showOnSite: true,
+    fallbackMonthlyNGN: "9000.00",
     features: [
       { text: "10 Websites", available: true, highlight: true },
       { text: "30 GB Storage", available: true, highlight: true },
@@ -164,6 +172,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "server",
     description: "Greater hosting capacity for customers who need a simple, professionally managed WordPress environment.",
     showOnSite: false,
+    fallbackMonthlyNGN: "12000.00",
     features: [
       { text: "20 Websites", available: true, highlight: true },
       { text: "60 GB Storage", available: true, highlight: true },
@@ -183,6 +192,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "mail",
     description: "Professional business email for solo entrepreneurs and freelancers ready to move beyond Gmail.",
     showOnSite: true,
+    fallbackMonthlyNGN: "1500.00",
     features: [
       { text: "3 Professional Mailboxes", available: true, highlight: true },
       { text: "5 GB Mailbox Storage", available: true },
@@ -202,6 +212,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     showOnSite: true,
     recommended: true,
     badge: "Best Value",
+    fallbackMonthlyNGN: "3500.00",
     features: [
       { text: "5 Professional Mailboxes", available: true, highlight: true },
       { text: "5 GB Storage Per Mailbox", available: true, highlight: true },
@@ -219,6 +230,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "send",
     description: "Expanded email capacity for growing businesses that have outgrown entry-level plans.",
     showOnSite: true,
+    fallbackMonthlyNGN: "7000.00",
     features: [
       { text: "15 Professional Mailboxes", available: true, highlight: true },
       { text: "7 GB Storage Per Mailbox", available: true, highlight: true },
@@ -236,6 +248,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "server",
     description: "A larger professional email environment for established businesses with growing teams.",
     showOnSite: false,
+    fallbackMonthlyNGN: "12000.00",
     features: [
       { text: "30 Professional Mailboxes", available: true, highlight: true },
       { text: "70 GB Shared Domain Storage", available: true, highlight: true },
@@ -253,6 +266,7 @@ export const PRODUCT_CONFIG: Record<string, ProductConfig> = {
     icon: "server",
     description: "High-capacity professional email infrastructure for larger organisations with significant communication needs.",
     showOnSite: false,
+    fallbackMonthlyNGN: "25000.00",
     features: [
       { text: "75 Professional Mailboxes", available: true, highlight: true },
       { text: "100 GB Shared Domain Storage", available: true, highlight: true },

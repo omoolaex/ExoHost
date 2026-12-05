@@ -25,7 +25,7 @@ function resolvePlans(
     return products.flatMap((product) => {
       const config = getProductConfig(product.name);
       if (!config.showOnSite) return [];
-      const price = formatWhmcsPrice(product.pricing?.NGN?.monthly) ?? "—";
+      const price = formatWhmcsPrice(product.pricing?.NGN?.monthly) ?? formatWhmcsPrice(config.fallbackMonthlyNGN) ?? "—";
       return [{
         name: product.name,
         price,
@@ -48,7 +48,7 @@ function resolvePlans(
     if (apiAvailable && !product) return [];
 
     const rawPrice = product?.pricing?.NGN?.monthly;
-    const price = formatWhmcsPrice(rawPrice) ?? "—";
+    const price = formatWhmcsPrice(rawPrice) ?? formatWhmcsPrice(config.fallbackMonthlyNGN) ?? "—";
 
     return [
       {
