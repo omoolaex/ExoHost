@@ -53,7 +53,7 @@ async function whmcsPost<T>(action: string, params: Record<string, string> = {})
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: body.toString(),
-    next: { revalidate: 3600 },
+    next: { revalidate: 300 },
   });
 
   if (!res.ok) throw new Error(`WHMCS API ${action} failed: ${res.status}`);
