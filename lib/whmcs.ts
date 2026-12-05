@@ -58,7 +58,10 @@ async function whmcsPost<T>(action: string, params: Record<string, string> = {})
 
   if (!res.ok) throw new Error(`WHMCS API ${action} failed: ${res.status}`);
 
-  const json = await res.json();
+  // WHMCS may respond with a non-UTF-8 Content-Type charset, causing res.json()
+  // to mis-decode multi-byte characters (e.g. ₦ → "â¦"). Force UTF-8 via ArrayBuffer.
+  const buf = await res.arrayBuffer();
+  const json = JSON.parse(new TextDecoder("utf-8").decode(buf));
   if (json.result === "error") throw new Error(`WHMCS error (${action}): ${json.message}`);
   return json as T;
 }
